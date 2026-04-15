@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "vectors": [
+    "valid/valid-root-single-step.json",
+    "valid/valid-root-three-steps.json",
+    "degraded/degraded-segment-no-root.json",
+    "degraded/degraded-rooted-no-anchor.json",
+    "broken/broken-missing-field.json",
+    "broken/broken-invalid-version.json",
+    "broken/broken-invalid-timestamp.json",
+    "broken/broken-invalid-hex.json",
+    "broken/broken-invalid-root-previous-hash.json",
+    "broken/broken-invalid-non-root-zero-hash.json",
+    "broken/broken-root-id-changed.json",
+    "broken/broken-previous-hash-link-mismatch.json",
+    "broken/broken-previous-hash-link-mismatch-precedes-root-id-change.json",
+    "broken/broken-unordered-evidence.json",
+    "broken/broken-noncontiguous-index.json",
+    "broken/broken-step-hash-mismatch.json",
+    "broken/broken-duplicate-step-index.json",
+    "broken/broken-anchor-mismatch.json",
+    "unknown/unknown-empty-evidence.json"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "broken-noncontiguous-index",
+  "input": {
+    "evidence_set": [
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 0,
+        "previous_step_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp_utc": "2026-04-15T00:30:00Z",
+        "step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287"
+      },
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 4,
+        "previous_step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287",
+        "state_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "timestamp_utc": "2026-04-15T00:34:00Z",
+        "step_hash": "fbd428bf5576a4d2321fb0ee5c42f1a941a49260038d0644d43fe4ae2933569e"
+      }
+    ],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "BROKEN",
+    "reason_code": "NON_CONTIGUOUS_STEP_INDEX",
+    "break_index": 4,
+    "evaluated_root_id": "serhat-s-001",
+    "evaluated_head_step_index": 4
+  }
+}

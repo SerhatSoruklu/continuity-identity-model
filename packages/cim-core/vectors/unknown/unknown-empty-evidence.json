@@ -1,0 +1,14 @@
+{
+  "name": "unknown-empty-evidence",
+  "input": {
+    "evidence_set": [],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "UNKNOWN",
+    "reason_code": "NO_CIM_DATA",
+    "break_index": null,
+    "evaluated_root_id": null,
+    "evaluated_head_step_index": null
+  }
+}

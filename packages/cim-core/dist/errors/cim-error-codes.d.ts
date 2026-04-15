@@ -1,0 +1,7 @@
+export declare const CIM_ERROR_CODES: {
+    readonly INVALID_ARGUMENT: "INVALID_ARGUMENT";
+    readonly INVARIANT_VIOLATION: "INVARIANT_VIOLATION";
+    readonly NOT_IMPLEMENTED: "NOT_IMPLEMENTED";
+};
+export declare const CIM_ERROR_CODE_VALUES: readonly ["INVALID_ARGUMENT", "INVARIANT_VIOLATION", "NOT_IMPLEMENTED"];
+export type CimErrorCode = (typeof CIM_ERROR_CODE_VALUES)[number];

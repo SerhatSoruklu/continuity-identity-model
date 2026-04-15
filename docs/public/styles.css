@@ -1,0 +1,42 @@
+html {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  color: #161616;
+  background: #f5f4f0;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111111;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 0 0 2rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.75rem;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+ul {
+  padding-left: 1.25rem;
+}

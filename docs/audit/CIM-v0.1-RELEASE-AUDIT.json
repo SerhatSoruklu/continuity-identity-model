@@ -1,0 +1,136 @@
+{
+  "audit": "CIM v0.1 Release Audit",
+  "date": "2026-04-15",
+  "verdict": "PASS WITH MINOR FIXES",
+  "summary": {
+    "checks_run": [
+      "npm test (packages/cim-core)",
+      "make check",
+      "make pack",
+      "npm pack --dry-run --json"
+    ],
+    "checks_passed": true,
+    "blocking_issues_remaining": false,
+    "note": "No blocking issues remain for CIM v0.1 publication after the automatic wording fixes recorded in this audit."
+  },
+  "findings": [
+    {
+      "id": "REL-001",
+      "severity": "BLOCKER",
+      "type": [
+        "docs",
+        "protocol",
+        "publication"
+      ],
+      "status": "fixed",
+      "title": "Normative specification terminology drifted from the locked v0.1 wording",
+      "files": [
+        "CIM-SPEC-v0.1.md"
+      ],
+      "issue": "The frozen v0.1 specification still used older entity/identity/trust terminology in key normative sections instead of the locked machine-actor and authority-inheritance wording.",
+      "why_it_matters": "The repository defines the root spec as the normative truth source. Leaving older terminology there would create cross-document confusion at publication time.",
+      "blocks_v0_1": true,
+      "fixed_automatically": true,
+      "fix_summary": "Aligned the spec's abstract, terminology, authority model, status model, non-goals, and security considerations to the locked CIM v0.1 wording without changing semantics."
+    },
+    {
+      "id": "REL-002",
+      "severity": "HIGH",
+      "type": [
+        "conformance",
+        "publication"
+      ],
+      "status": "fixed",
+      "title": "Package README did not distinguish implementation-specific verifier metadata from the minimal verifier contract",
+      "files": [
+        "packages/cim-core/README.md"
+      ],
+      "issue": "The current package exports additional result fields beyond status, reason_code, and break_index, but the README did not say those fields are implementation-specific.",
+      "why_it_matters": "Public readers could misread the TypeScript package shape as the normative CIM-P1 verifier contract.",
+      "blocks_v0_1": false,
+      "fixed_automatically": true,
+      "fix_summary": "Added a README note that extra result fields are implementation-specific and do not change CIM core behavior."
+    },
+    {
+      "id": "REL-003",
+      "severity": "HIGH",
+      "type": [
+        "repo-hygiene",
+        "publication"
+      ],
+      "status": "open",
+      "title": "Workspace contains packages/cim-core/node_modules",
+      "files": [
+        "packages/cim-core/node_modules/"
+      ],
+      "issue": "A 27 MB dependency tree is present in the workspace.",
+      "why_it_matters": "It increases accidental-publication risk and weakens release cleanliness if tracked.",
+      "blocks_v0_1": false,
+      "fixed_automatically": false,
+      "recommended_next_action": "Verify node_modules is untracked before push/tag."
+    },
+    {
+      "id": "REL-004",
+      "severity": "HIGH",
+      "type": [
+        "governance",
+        "publication"
+      ],
+      "status": "open",
+      "title": "No top-level LICENSE file is present",
+      "files": [],
+      "issue": "The repository does not define public reuse terms.",
+      "why_it_matters": "Publication without a license leaves code and documentation reuse legally ambiguous.",
+      "blocks_v0_1": false,
+      "fixed_automatically": false,
+      "recommended_next_action": "Choose and add a top-level LICENSE before broader public distribution."
+    },
+    {
+      "id": "REL-005",
+      "severity": "MEDIUM",
+      "type": [
+        "governance",
+        "publication"
+      ],
+      "status": "open",
+      "title": "No SECURITY.md or CONTRIBUTING.md is present",
+      "files": [],
+      "issue": "The repository lacks explicit disclosure and contribution intake surfaces.",
+      "why_it_matters": "This weakens governance discipline and public intake clarity.",
+      "blocks_v0_1": false,
+      "fixed_automatically": false,
+      "recommended_next_action": "Add short governance documents after tagging or before public intake begins."
+    },
+    {
+      "id": "REL-006",
+      "severity": "NOTE",
+      "type": [
+        "publication"
+      ],
+      "status": "open",
+      "title": "Git tracked state could not be verified in this environment",
+      "files": [],
+      "issue": "This environment is not a git working tree.",
+      "why_it_matters": "Tracked versus untracked release cleanliness could not be confirmed directly.",
+      "blocks_v0_1": false,
+      "fixed_automatically": false,
+      "recommended_next_action": "Run a final tracked-file check in the real repository before pushing."
+    }
+  ],
+  "fixed_automatically": [
+    {
+      "files": [
+        "CIM-SPEC-v0.1.md"
+      ],
+      "issue": "Normative terminology drift in the core specification",
+      "semantics_changed": false
+    },
+    {
+      "files": [
+        "packages/cim-core/README.md"
+      ],
+      "issue": "Implementation-specific verifier metadata was undocumented in the package README",
+      "semantics_changed": false
+    }
+  ]
+}

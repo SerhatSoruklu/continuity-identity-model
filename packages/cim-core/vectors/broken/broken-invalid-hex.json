@@ -1,0 +1,24 @@
+{
+  "name": "broken-invalid-hex",
+  "input": {
+    "evidence_set": [
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 0,
+        "previous_step_hash": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp_utc": "2026-04-15T00:30:00Z",
+        "step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287"
+      }
+    ],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "BROKEN",
+    "reason_code": "INVALID_FIELD_ENCODING",
+    "break_index": 0,
+    "evaluated_root_id": "serhat-s-001",
+    "evaluated_head_step_index": 0
+  }
+}

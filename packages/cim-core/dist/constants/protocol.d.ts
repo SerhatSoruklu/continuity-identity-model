@@ -1,0 +1,14 @@
+export declare const CIM_VERSION: "0.1";
+export type CimVersion = typeof CIM_VERSION;
+export declare const HASH_HEX_LENGTH: 64;
+export declare const STEP_INDEX_RADIX: 10;
+export declare const STEP_HASH_DELIMITER: "\n";
+export declare const TEXT_ENCODING_UTF8: "utf-8";
+export declare const SHA256_ALGORITHM: "SHA-256";
+export declare const ZERO_HASH: "0000000000000000000000000000000000000000000000000000000000000000";
+export declare const ROOT_ID_PATTERN: RegExp;
+export declare const TIMESTAMP_UTC_PATTERN: RegExp;
+export declare const TRACE_STEP_REQUIRED_FIELDS: readonly ["cim_version", "root_id", "step_index", "previous_step_hash", "state_hash", "timestamp_utc", "step_hash"];
+export declare const ROOT_TRUST_ANCHOR_REQUIRED_FIELDS: readonly ["root_id", "root_step_hash"];
+export type TraceStepRequiredField = (typeof TRACE_STEP_REQUIRED_FIELDS)[number];
+export type RootTrustAnchorRequiredField = (typeof ROOT_TRUST_ANCHOR_REQUIRED_FIELDS)[number];

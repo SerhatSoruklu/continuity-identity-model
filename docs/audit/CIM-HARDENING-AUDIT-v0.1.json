@@ -1,0 +1,244 @@
+{
+  "audit_id": "CIM-HARDENING-AUDIT-v0.1",
+  "audit_date": "2026-04-15",
+  "audit_target": "/home/serhat/code/CIM",
+  "authoritative_sources": [
+    "CIM-SPEC-v0.1.md",
+    "packages/cim-core/vectors/"
+  ],
+  "hardening_status": "PARTIALLY_HARDENED",
+  "summary": {
+    "critical": 0,
+    "high": 4,
+    "medium": 6,
+    "low": 0,
+    "note": 2,
+    "fixed_automatically": 6,
+    "open": 6,
+    "notes": 2
+  },
+  "checks": [
+    {
+      "name": "Root check entry point",
+      "command": "make check",
+      "result": "pass"
+    },
+    {
+      "name": "Package tarball dry run",
+      "command": "make pack",
+      "result": "pass"
+    },
+    {
+      "name": "TypeScript tests",
+      "command": "cd packages/cim-core && npm test",
+      "result": "pass",
+      "details": {
+        "tests_passed": 66,
+        "tests_failed": 0
+      }
+    },
+    {
+      "name": "TypeScript typecheck",
+      "command": "cd packages/cim-core && npm run typecheck",
+      "result": "pass"
+    },
+    {
+      "name": "Dependency inventory",
+      "command": "cd packages/cim-core && npm ls --all --json",
+      "result": "pass",
+      "details": {
+        "direct_dev_dependencies": [
+          "typescript",
+          "@types/node"
+        ],
+        "transitive_dependencies": [
+          "undici-types"
+        ]
+      }
+    },
+    {
+      "name": "Go toolchain availability",
+      "command": "go version",
+      "result": "not_available"
+    },
+    {
+      "name": "staticcheck availability",
+      "command": "staticcheck --version",
+      "result": "not_available"
+    },
+    {
+      "name": "Markdown lint executable availability",
+      "command": "markdownlint-cli2 --version",
+      "result": "not_available"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CIM-AUDIT-001",
+      "severity": "HIGH",
+      "type": "protocol",
+      "status": "fixed",
+      "title": "Verifier precedence for previous hash linkage versus root_id drift conflicted with Section 10 ordering",
+      "evidence": [
+        "packages/cim-core/src/verify/verify-step.ts",
+        "packages/cim-core/vectors/broken/broken-previous-hash-link-mismatch-precedes-root-id-change.json"
+      ],
+      "why_it_matters": "reason_code and deterministic diagnostics are part of the conformance surface for v0.1 implementations",
+      "safe_to_fix_now": true,
+      "fix_applied": "Swapped linkage and root_id checks so PREVIOUS_HASH_LINK_MISMATCH wins before ROOT_ID_CHANGED when both are present."
+    },
+    {
+      "id": "CIM-AUDIT-002",
+      "severity": "HIGH",
+      "type": "conformance",
+      "status": "fixed",
+      "title": "Canonical vectors did not cover several specified break cases",
+      "evidence": [
+        "packages/cim-core/vectors/manifest.json",
+        "packages/cim-core/vectors/broken/"
+      ],
+      "why_it_matters": "uncovered break cases are easier to drift across implementations even when the spec text exists",
+      "safe_to_fix_now": true,
+      "fix_applied": "Added canonical vectors for invalid root previous hash, invalid non-root zero hash, root_id drift, previous hash linkage mismatch, and the precedence interaction case."
+    },
+    {
+      "id": "CIM-AUDIT-003",
+      "severity": "HIGH",
+      "type": "conformance",
+      "status": "open",
+      "title": "Go and Rust conformance targets are absent from the repository",
+      "evidence": [
+        "No go.mod found",
+        "No Cargo.toml found",
+        "No in-repo Go or Rust source trees found"
+      ],
+      "why_it_matters": "the requested TypeScript/Go/Rust parity audit cannot be completed without the actual implementations",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Add Go and Rust implementations that consume the same canonical vector manifest and match TypeScript outputs exactly."
+    },
+    {
+      "id": "CIM-AUDIT-004",
+      "severity": "MEDIUM",
+      "type": "supply-chain",
+      "status": "fixed",
+      "title": "The repository had no minimal ignore or line-ending policy files",
+      "evidence": [
+        ".gitignore",
+        ".gitattributes"
+      ],
+      "why_it_matters": "protocol repositories benefit from explicit artifact and text normalization policy",
+      "safe_to_fix_now": true,
+      "fix_applied": "Added minimal .gitignore and .gitattributes files."
+    },
+    {
+      "id": "CIM-AUDIT-005",
+      "severity": "MEDIUM",
+      "type": "supply-chain",
+      "status": "open",
+      "title": "A full node_modules tree is present in the workspace",
+      "evidence": [
+        "packages/cim-core/node_modules/"
+      ],
+      "why_it_matters": "vendored dependency trees reduce auditability and can obscure the lockfile-defined supply chain",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Remove the vendored tree from the canonical Git repository and rely on package-lock.json for deterministic installs."
+    },
+    {
+      "id": "CIM-AUDIT-006",
+      "severity": "MEDIUM",
+      "type": "tooling",
+      "status": "fixed",
+      "title": "The repository root had no single deterministic command path for available checks",
+      "evidence": [
+        "Makefile"
+      ],
+      "why_it_matters": "root-level check entry points reduce operator ambiguity and improve repeatability",
+      "safe_to_fix_now": true,
+      "fix_applied": "Added a Makefile with check, conformance, typecheck, and pack targets."
+    },
+    {
+      "id": "CIM-AUDIT-007",
+      "severity": "MEDIUM",
+      "type": "governance",
+      "status": "open",
+      "title": "Governance documentation is incomplete",
+      "evidence": [
+        "No LICENSE found",
+        "No SECURITY.md found",
+        "No CONTRIBUTING.md found"
+      ],
+      "why_it_matters": "standards-grade trust requires explicit licensing, disclosure, and contribution policy surfaces",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Add short governance documents once project-owner policy is defined."
+    },
+    {
+      "id": "CIM-AUDIT-008",
+      "severity": "MEDIUM",
+      "type": "tooling",
+      "status": "open",
+      "title": "Linting surface is incomplete",
+      "evidence": [
+        "packages/cim-core/package.json",
+        ".markdownlint-cli2.jsonc"
+      ],
+      "why_it_matters": "current quality gates rely on tests and typecheck, while lint and Markdown validation remain partial",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Add one lightweight lint path or document that typecheck-plus-tests are the intended v0.1 static gate."
+    },
+    {
+      "id": "CIM-AUDIT-009",
+      "severity": "HIGH",
+      "type": "docs",
+      "status": "fixed",
+      "title": "Implementation documentation incorrectly implied authority over the spec and vectors",
+      "evidence": [
+        "README.md",
+        "packages/cim-core/README.md"
+      ],
+      "why_it_matters": "the repository truth model must remain explicit or implementers may treat one language runtime as normative",
+      "safe_to_fix_now": true,
+      "fix_applied": "Updated root and package READMEs so the spec and canonical vectors remain the only authorities."
+    },
+    {
+      "id": "CIM-AUDIT-010",
+      "severity": "NOTE",
+      "type": "protocol",
+      "status": "open",
+      "title": "Conflict and fork diagnostics are not sharply exercisable under the current linear evidence model",
+      "evidence": [
+        "CIM-SPEC-v0.1.md Section 11",
+        "packages/cim-core/src/verify/detect-break-conditions.ts"
+      ],
+      "why_it_matters": "those break conditions exist, but earlier ordering or linkage failures usually terminate evaluation first",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Clarify the operational intent non-normatively in a maintenance pass or defer richer evidence modeling to a later version."
+    },
+    {
+      "id": "CIM-AUDIT-011",
+      "severity": "NOTE",
+      "type": "governance",
+      "status": "open",
+      "title": "This audit ran outside a Git checkout",
+      "evidence": [
+        "No .git directory present in /home/serhat/code/CIM"
+      ],
+      "why_it_matters": "tracked-versus-untracked artifact status and repository history cannot be validated from this environment",
+      "safe_to_fix_now": false,
+      "recommended_next_action": "Repeat the final release audit inside the canonical Git checkout before tagging."
+    },
+    {
+      "id": "CIM-AUDIT-012",
+      "severity": "MEDIUM",
+      "type": "implementation",
+      "status": "fixed",
+      "title": "The verifier threw a plain object instead of an Error instance for invalid top-level input",
+      "evidence": [
+        "packages/cim-core/src/errors/cim-error.ts",
+        "packages/cim-core/test/unit/verify-chain.test.mjs"
+      ],
+      "why_it_matters": "plain-object throws weaken debugger and runtime ergonomics without improving determinism",
+      "safe_to_fix_now": true,
+      "fix_applied": "Changed the internal error surface to a real CimError class while preserving code and message values."
+    }
+  ]
+}

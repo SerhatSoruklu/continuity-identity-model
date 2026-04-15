@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What is CIM?</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <h1>What is CIM?</h1>
+
+      <section>
+        <h2>One-Sentence Definition</h2>
+        <p>
+          CIM is a deterministic continuity protocol for deciding whether a
+          changed machine actor remains eligible to inherit previously granted
+          authority.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Problem</h2>
+        <p>
+          Production systems often allow a changed machine actor to inherit
+          previously granted authority without structural proof of continuity,
+          enabling silent replacement and authority carry-forward.
+        </p>
+        <p>
+          A machine actor may keep the same token, role, name, or account while
+          its code, configuration, runtime, ownership, or deployment state
+          changes underneath it. Without continuity verification, old authority
+          can continue without proof that the changed actor remains on the same
+          continuity path.
+        </p>
+      </section>
+
+      <section>
+        <h2>Simple Analogy</h2>
+        <p>CIM is like a chain-of-custody record for authority handoff.</p>
+        <p>
+          If each handoff in the record is intact, the current actor may remain
+          eligible to inherit previously granted authority. If the chain is
+          incomplete, malformed, or broken, authority inheritance must not
+          continue automatically.
+        </p>
+      </section>
+
+      <section>
+        <h2>What CIM Does</h2>
+        <p>CIM verifies continuity for authority inheritance eligibility.</p>
+        <p>It answers one question:</p>
+        <p>
+          If this machine actor changed, does it remain eligible to inherit
+          previously granted authority?
+        </p>
+      </section>
+
+      <section>
+        <h2>What CIM Does Not Do</h2>
+        <p>CIM does not:</p>
+        <ul>
+          <li>identity creation</li>
+          <li>authentication</li>
+          <li>authorization policy</li>
+          <li>execution control</li>
+          <li>payment rails</li>
+          <li>consensus systems</li>
+          <li>general-purpose security platform</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Real-World Examples</h2>
+        <p>
+          CIM applies wherever a changed machine actor might otherwise keep
+          authority without proof of continuity, including:
+        </p>
+        <ul>
+          <li>AI agents</li>
+          <li>backend services</li>
+          <li>CI/CD systems</li>
+          <li>workflow engines</li>
+          <li>operator bots</li>
+          <li>payments infrastructure</li>
+          <li>regulated automation</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Core Rule</h2>
+        <p>
+          A machine actor MUST NOT inherit previously granted authority unless
+          its continuity is VERIFIED.
+        </p>
+      </section>
+
+      <section>
+        <h2>Current Status</h2>
+        <p>
+          CIM is currently a protocol foundation. Its first deployment profile is
+          not yet defined.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

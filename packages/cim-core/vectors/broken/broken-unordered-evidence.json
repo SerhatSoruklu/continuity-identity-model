@@ -1,0 +1,42 @@
+{
+  "name": "broken-unordered-evidence",
+  "input": {
+    "evidence_set": [
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 0,
+        "previous_step_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp_utc": "2026-04-15T00:30:00Z",
+        "step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287"
+      },
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 2,
+        "previous_step_hash": "a9e6906d33740e57d34c0b2dbbd7abb33581f3857d4e8755d061e211d08ace72",
+        "state_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "timestamp_utc": "2026-04-15T00:32:00Z",
+        "step_hash": "ead75c3d1963d14c043775d5e4f4a023569b4247fab19dbe5c898763575cb91e"
+      },
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 1,
+        "previous_step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "timestamp_utc": "2026-04-15T00:31:00Z",
+        "step_hash": "a9e6906d33740e57d34c0b2dbbd7abb33581f3857d4e8755d061e211d08ace72"
+      }
+    ],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "BROKEN",
+    "reason_code": "EVIDENCE_NOT_STRICTLY_ORDERED",
+    "break_index": 1,
+    "evaluated_root_id": "serhat-s-001",
+    "evaluated_head_step_index": 1
+  }
+}

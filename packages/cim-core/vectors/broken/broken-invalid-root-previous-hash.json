@@ -1,0 +1,24 @@
+{
+  "name": "broken-invalid-root-previous-hash",
+  "input": {
+    "evidence_set": [
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 0,
+        "previous_step_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp_utc": "2026-04-15T00:30:00Z",
+        "step_hash": "9f3d6e9e547e8b8215e22b145bb3358b7fdd1b07fb83df14115d6d849dfa2640"
+      }
+    ],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "BROKEN",
+    "reason_code": "INVALID_ROOT_PREVIOUS_HASH",
+    "break_index": 0,
+    "evaluated_root_id": "serhat-s-001",
+    "evaluated_head_step_index": 0
+  }
+}

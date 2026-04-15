@@ -1,0 +1,33 @@
+{
+  "name": "broken-invalid-non-root-zero-hash",
+  "input": {
+    "evidence_set": [
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 0,
+        "previous_step_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "state_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp_utc": "2026-04-15T00:30:00Z",
+        "step_hash": "d1e8921e7867db56b936f29a7bc9af8ed760f061c2bc5b969cc3ea78e0ff5287"
+      },
+      {
+        "cim_version": "0.1",
+        "root_id": "serhat-s-001",
+        "step_index": 1,
+        "previous_step_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "timestamp_utc": "2026-04-15T00:31:00Z",
+        "step_hash": "2127e94127490d5d6b0c3a38bcc059fe9139dea4d3b02673a5a45c29a64a2a95"
+      }
+    ],
+    "root_trust_anchor": null
+  },
+  "expected": {
+    "status": "BROKEN",
+    "reason_code": "INVALID_NON_ROOT_ZERO_HASH",
+    "break_index": 1,
+    "evaluated_root_id": "serhat-s-001",
+    "evaluated_head_step_index": 1
+  }
+}
